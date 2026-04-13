@@ -479,96 +479,6 @@
             line-height: 1.7;
         }
 
-        /* ── Live Feed ── */
-        .live-section {
-            margin-top: 20px;
-            background: var(--blue-card);
-            border: 1px solid var(--stroke);
-            border-radius: 24px;
-            padding: 28px 36px;
-            box-shadow: var(--shadow-card);
-            animation: fadeUp 0.7s 0.5s ease-out both;
-        }
-
-        .live-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .live-dot {
-            width: 10px; height: 10px;
-            background: #22c55e;
-            border-radius: 50%;
-            box-shadow: 0 0 8px rgba(34,197,94,0.6);
-            animation: pulseDot 2s infinite;
-            flex-shrink: 0;
-        }
-
-        .live-header h3 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 21px;
-            letter-spacing: 2px;
-            color: var(--white);
-        }
-
-        .live-count {
-            margin-left: auto;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--red);
-            background: var(--red-pale);
-            border: 1px solid var(--stroke-red);
-            padding: 4px 12px;
-            border-radius: 50px;
-            white-space: nowrap;
-        }
-
-        .live-feed { min-height: 82px; position: relative; }
-
-        .live-item {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 14px 18px;
-            background: rgba(0,34,107,0.6);
-            border: 1px solid var(--stroke-dim);
-            border-radius: 14px;
-            opacity: 0;
-            transform: translateY(12px);
-            transition: all 0.4s ease;
-            position: absolute;
-            width: 100%;
-        }
-
-        .live-item.show {
-            opacity: 1;
-            transform: translateY(0);
-            position: relative;
-        }
-
-        .live-avatar {
-            width: 46px; height: 46px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--blue-light), var(--red));
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 800;
-            font-size: 16px;
-            color: var(--white);
-            flex-shrink: 0;
-        }
-
-        .live-meta { flex: 1; min-width: 0; }
-        .live-name { font-size: 14px; font-weight: 700; color: var(--white); }
-        .live-action { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
-
-        .live-time {
-            font-size: 12px;
-            color: rgba(154,174,207,0.5);
-            white-space: nowrap;
-        }
-
         /* ── FAQ ── */
         .faq-section {
             margin-top: 20px;
@@ -670,9 +580,7 @@
             .trust-row { gap: 14px; }
             .fine-print-wrap { padding: 14px; }
 
-            .live-section, .faq-section { padding: 22px 18px; border-radius: 20px; }
-            .live-header h3 { font-size: 18px; }
-            .live-count { font-size: 11px; }
+            .faq-section { padding: 22px 18px; border-radius: 20px; }
             .faq-section .section-title { font-size: 26px; }
             .faq-btn h3 { font-size: 14px; }
         }
@@ -693,7 +601,6 @@
 
     <!-- Brand Bar -->
     <div class="brand-bar">
-        <!-- Sam's Club S Logo Mark -->
         <svg class="sams-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="22" cy="22" r="22" fill="#003087"/>
             <text x="22" y="30" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="24" font-weight="900" fill="#E31837">S</text>
@@ -825,16 +732,6 @@
 
     </div><!-- /card -->
 
-    <!-- Live Feed -->
-    <div class="live-section">
-        <div class="live-header">
-            <div class="live-dot"></div>
-            <h3>Live Redemptions</h3>
-            <div class="live-count">3,192 claimed today</div>
-        </div>
-        <div class="live-feed" id="liveFeed"></div>
-    </div>
-
     <!-- FAQ -->
     <div class="faq-section">
         <p class="section-eyebrow">Got Questions?</p>
@@ -892,48 +789,6 @@
         document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
         if (!wasOpen) item.classList.add('open');
     }
-
-    // Live Feed
-    const updates = [
-        { name:"Sandra T.", loc:"Kansas City, MO",   time:"just now"    },
-        { name:"Marcus R.", loc:"Dallas, TX",         time:"1 min ago"   },
-        { name:"Linda H.",  loc:"Columbus, OH",       time:"2 min ago"   },
-        { name:"James W.",  loc:"San Antonio, TX",    time:"4 min ago"   },
-        { name:"Patricia M.",loc:"Charlotte, NC",     time:"6 min ago"   },
-        { name:"Robert L.", loc:"Indianapolis, IN",   time:"8 min ago"   },
-        { name:"Deborah K.", loc:"Jacksonville, FL",  time:"10 min ago"  },
-        { name:"Michael S.", loc:"Memphis, TN",       time:"13 min ago"  },
-        { name:"Barbara C.", loc:"Louisville, KY",    time:"16 min ago"  },
-        { name:"Thomas G.", loc:"Oklahoma City, OK",  time:"19 min ago"  },
-        { name:"Nancy B.",  loc:"Tulsa, OK",          time:"22 min ago"  },
-        { name:"Kevin P.",  loc:"Omaha, NE",          time:"26 min ago"  },
-    ];
-
-    let idx = 0;
-
-    function initials(n) { return n.split(' ').map(x => x[0]).join(''); }
-
-    function showNext() {
-        const feed = document.getElementById('liveFeed');
-        const u = updates[idx];
-        const el = document.createElement('div');
-        el.className = 'live-item';
-        el.innerHTML = `
-            <div class="live-avatar">${initials(u.name)}</div>
-            <div class="live-meta">
-                <div class="live-name">${u.name} — ${u.loc}</div>
-                <div class="live-action">just claimed their $750 Sam's Club gift card 🛒</div>
-            </div>
-            <div class="live-time">${u.time}</div>
-        `;
-        feed.innerHTML = '';
-        feed.appendChild(el);
-        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
-        idx = (idx + 1) % updates.length;
-    }
-
-    showNext();
-    setInterval(showNext, 5500);
 </script>
 </body>
 </html>
